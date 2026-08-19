@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS
+
+   Near-monochrome by intent. Colour on this site comes from the garments,
+   not from the interface. Radius is 0 almost everywhere — rounded cards are
+   the fastest way to look like a template.
+   ========================================================================== */
+
+@theme {
+  /* Warm cream, matched to the brand mark: black serif monogram on a taupe
+     wall, warm wood floor, sand ceramics. Neutrals lean warm everywhere. */
+  --color-paper:      #F4EDE0;
+  --color-paper-alt:  #E9DCC4;
+  --color-paper-deep: #DCCBA9;
+
+  --color-ink:        #15120D;
+  --color-ink-muted:  #6B5D48;
+  --color-ink-faint:  #A8977C;
+  --color-ink-invert: #F4EDE0;
+
+  --color-line:       #DDCDAC;
+  --color-line-dark:  #2A2318;
+
+  /* Reserved for sold-out and sale markers. Used perhaps twice per page. */
+  --color-accent:     #6E2420;
+
+  /* Admin only. These never appear on the storefront. */
+  --color-status-pending-fg:   #92400E;
+  --color-status-pending-bg:   #FEF3C7;
+  --color-status-confirmed-fg: #1E40AF;
+  --color-status-confirmed-bg: #DBEAFE;
+  --color-status-preparing-fg: #5B21B6;
+  --color-status-preparing-bg: #EDE9FE;
+  --color-status-shipped-fg:   #075985;
+  --color-status-shipped-bg:   #E0F2FE;
+  --color-status-delivered-fg: #166534;
+  --color-status-delivered-bg: #DCFCE7;
+  --color-status-cancelled-fg: #991B1B;
+  --color-status-cancelled-bg: #FEE2E2;
+
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-body:    var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-none: 0px;
+  --radius-input: 2px;
+
+  --spacing-section: 6rem;
+  --spacing-section-lg: 10rem;
+
+  /* The house curve. Nothing in this project bounces or springs. */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* No horizontal overflow, ever. Instagram's in-app browser is unforgiving. */
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Visible keyboard focus is not optional. */
+  :focus-visible {
+    outline: 1px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  input, textarea, select, button { font-family: inherit; font-size: inherit; }
+
+  /* Tabular figures in the admin so price columns line up. */
+  table { font-variant-numeric: tabular-nums; }
+}
+
+/* ==========================================================================
+   TYPE SCALE
+   ========================================================================== */
+
+@layer components {
+  .type-display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 11vw, 9.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+  }
+  .type-display-l {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 7vw, 5.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+  }
+  .type-display-m {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .type-heading {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .type-body-l { font-size: 1.0625rem; line-height: 1.65; }
+  .type-caption { font-size: 0.8125rem; line-height: 1.45; letter-spacing: 0.015em; }
+
+  /* The signature type treatment. Tiny, wide-tracked, uppercase. This one
+     class does more to make the site read as fashion than any layout. */
+  .type-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ------------------------------------------------------------- layout */
+  .shell {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px)  { .shell { padding-inline: 2.5rem; } }
+  @media (min-width: 1280px) { .shell { padding-inline: 4rem; } }
+
+  .section-y { padding-block: var(--spacing-section); }
+  @media (min-width: 1024px) { .section-y { padding-block: var(--spacing-section-lg); } }
+
+  /* --------------------------------------------------------- interaction */
+  /* Underline that draws from the left on hover. Used on every text link. */
+  .link-rule {
+    position: relative;
+    display: inline-block;
+  }
+  .link-rule::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 100%; height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease-editorial);
+  }
+  .link-rule:hover::after,
+  .link-rule:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .btn-solid {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.625rem;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    padding: 1rem 2rem;
+    border: 1px solid var(--color-ink);
+    transition: background-color 0.3s var(--ease-editorial),
+                color 0.3s var(--ease-editorial);
+  }
+  .btn-solid:hover:not(:disabled) {
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+  .btn-solid:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.625rem;
+    background-color: transparent;
+    color: var(--color-ink);
+    padding: 1rem 2rem;
+    border: 1px solid var(--color-ink);
+    transition: background-color 0.3s var(--ease-editorial),
+                color 0.3s var(--ease-editorial);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ------------------------------------------------------------- fields */
+  .field {
+    width: 100%;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    border-radius: var(--radius-input);
+    padding: 0.75rem 0;
+    transition: border-color 0.25s var(--ease-editorial);
+  }
+  .field:hover { border-color: var(--color-ink-faint); }
+  .field:focus { outline: none; border-color: var(--color-ink); }
+  .field::placeholder { color: var(--color-ink-faint); }
+  .field[aria-invalid='true'] { border-color: var(--color-accent); }
+
+  /* --------------------------------------------------------- image frame */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-paper-alt);
+  }
+  .frame img {
+    transition: transform 0.7s var(--ease-editorial), opacity 0.5s ease;
+  }
+  .group:hover .frame-zoom { transform: scale(1.035); }
+
+  /* ------------------------------------------------------ the side rail */
+  /* Signature element: a hairline spine with the drop index, running down
+     the left edge of major sections. Drops ARE a sequence, so numbering
+     here encodes something true rather than decorating. */
+  .rail {
+    position: relative;
+    padding-left: 3.5rem;
+  }
+  .rail::before {
+    content: '';
+    position: absolute;
+    left: 1.25rem; top: 0.35rem; bottom: 0.35rem;
+    width: 1px;
+    background-color: var(--color-line);
+  }
+  .rail-index {
+    position: absolute;
+    left: 0; top: 0;
+    writing-mode: vertical-rl;
+    font-size: 0.625rem;
+    letter-spacing: 0.24em;
+    color: var(--color-ink-faint);
+  }
+  @media (max-width: 767px) {
+    .rail { padding-left: 0; }
+    .rail::before, .rail-index { display: none; }
+  }
+}
+
+/* ==========================================================================
+   MOTION
+   Everything collapses to a plain fade when the visitor asks it to.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* Hide scrollbars on horizontal galleries without losing scroll. */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
