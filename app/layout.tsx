@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Instrument_Serif, Geist } from 'next/font/google'
+import { Instrument_Serif, Geist, Archivo } from 'next/font/google'
 import { site } from '@/lib/site'
 import './globals.css'
 
@@ -13,6 +13,14 @@ const instrumentSerif = Instrument_Serif({
   weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-instrument-serif',
+  display: 'swap',
+})
+
+/** Heavy, condensed grotesque for the big editorial statements. */
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 })
 
@@ -47,7 +55,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${geist.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${instrumentSerif.variable} ${geist.variable} ${archivo.variable}`}>
       <body>{children}</body>
     </html>
   )

@@ -15,8 +15,8 @@ export interface NavLink { label: string; href: string }
 export const NAV_LINKS: NavLink[] = [
   { label: 'Collections', href: '/collections' },
   { label: 'New arrivals', href: '/collections?filter=new' },
-  { label: 'Shop', href: '/collections' },
   { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 /**
@@ -44,46 +44,50 @@ export function Navbar({ brandName, instagramUrl }: { brandName: string; instagr
           'sticky top-0 z-50 transition-colors duration-500',
           scrolled
             ? 'bg-[color:var(--color-paper)]/92 backdrop-blur-sm border-b border-[color:var(--color-line)]'
-            : 'bg-transparent border-b border-transparent',
+            : 'bg-[color:var(--color-paper)] border-b border-transparent',
         )}
       >
-        <nav className="shell flex items-center justify-between h-16 md:h-20" aria-label="Main">
-          <Link href="/" className="type-label text-base tracking-[0.28em]">
-            {brandName}
-          </Link>
-
-          <ul className="hidden md:flex items-center gap-9">
-            {NAV_LINKS.map((link) => (
+        <nav className="shell grid grid-cols-[1fr_auto_1fr] items-center h-16 md:h-20" aria-label="Main">
+          <ul className="hidden md:flex items-center gap-7">
+            {NAV_LINKS.slice(0, 3).map((link) => (
               <li key={link.label}>
                 <Link href={link.href} className="type-label link-rule">
                   {link.label}
                 </Link>
               </li>
             ))}
-            {instagramUrl && (
-              <li>
-                <a
-                  href={instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="type-label link-rule inline-flex items-center gap-2"
-                >
-                  <AtSign size={13} strokeWidth={1.5} aria-hidden />
-                  Instagram
-                </a>
-              </li>
-            )}
           </ul>
+          <span className="md:hidden" />
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            className="md:hidden type-label py-2 -mr-1"
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
-          >
-            Menu
-          </button>
+          <Link href="/" className="type-label text-[0.8rem] tracking-[0.32em] font-semibold">
+            {brandName}
+          </Link>
+
+          <div className="flex items-center justify-end gap-7">
+            <Link href="/contact" className="type-label link-rule hidden md:inline-block">
+              Contact
+            </Link>
+            {instagramUrl && (
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="type-label link-rule hidden md:inline-flex items-center gap-2"
+              >
+                <AtSign size={13} strokeWidth={1.5} aria-hidden />
+                Instagram
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="md:hidden type-label py-2 -mr-1"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+            >
+              Menu
+            </button>
+          </div>
         </nav>
       </header>
 

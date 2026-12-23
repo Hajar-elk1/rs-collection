@@ -3,9 +3,11 @@ import { CollectionCard } from '@/components/public/collection/collection-card'
 import { ProductBrowser } from '@/components/public/product/product-browser'
 import { SectionHeader } from '@/components/public/home/section-header'
 import { Reveal } from '@/components/motion/reveal'
-import { EmptyState } from '@/components/ui/states'
+import { FitWordmark } from '@/components/public/fit-wordmark'
+import { DropTeaser } from '@/components/public/collection/drop-teaser'
 import { getLiveCollections } from '@/lib/data/collections'
 import { getNewArrivals, getPublishedProducts } from '@/lib/data/products'
+import { getPublicSettings } from '@/lib/data/settings'
 import { absoluteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -23,22 +25,29 @@ export default async function CollectionsPage({
   const { filter } = await searchParams
   const showNewOnly = filter === 'new'
 
-  const [collections, products] = await Promise.all([
+  const [collections, products, settings] = await Promise.all([
     getLiveCollections(),
     showNewOnly ? getNewArrivals(40) : getPublishedProducts(),
+    getPublicSettings(),
   ])
 
   return (
-    <div className="shell section-y">
-      <div className="rail">
+    <div className="shell pb-24 lg:pb-40">
+      <div className="pt-2 md:pt-3">
+        <FitWordmark text={showNewOnly ? 'New arrivals' : 'Collections'} as="h1" animate />
+        <div className="mt-4 flex items-baseline justify-between border-t border-[color:var(--color-ink)] pt-4">
+          <p className="type-label">{showNewOnly ? '( Latest pieces )' : '( Every release )'}</p>
+          <p className="type-aside text-lg text-[color:var(--color-ink-muted)]">
+            {showNewOnly ? 'The newest pieces, first.' : 'Every drop, past and current.'}
+          </p>
+        </div>
+      </div>
+      <div className="rail mt-16 md:mt-24">
         <span className="rail-index">{showNewOnly ? 'New' : 'Index'}</span>
 
-        <SectionHeader
-          eyebrow={showNewOnly ? 'Latest pieces' : 'Every release'}
-          title={showNewOnly ? 'New arrivals' : 'Collections'}
-          href={showNewOnly ? '/collections' : undefined}
-          hrefLabel={showNewOnly ? 'View all pieces' : undefined}
-        />
+        {showNewOnly && (
+          <SectionHeader eyebrow="Latest pieces" title="New this season" href="/collections" hrefLabel="View all pieces" />
+        )}
 
         {!showNewOnly && collections.length > 0 && (
           <div className="grid md:grid-cols-2 gap-10 md:gap-6 mb-24">
@@ -51,13 +60,12 @@ export default async function CollectionsPage({
         )}
 
         {!showNewOnly && collections.length === 0 && (
-          <EmptyState
-            title="No collections yet."
-            description="The first drop is being prepared."
-            className="mb-16"
-          />
+          <div className="mb-24">
+            <DropTeaser instagramUrl={settings.instagramUrl} />
+          </div>
         )}
 
+        {(showNewOnly || products.length > 0 || collections.length > 0) && (
         <div className="pt-16 border-t border-[color:var(--color-line)]">
           <p className="type-label text-[color:var(--color-ink-faint)] mb-8">
             {showNewOnly ? 'New this season' : 'All pieces'}
@@ -68,6 +76,7 @@ export default async function CollectionsPage({
             emptyDescription="Nothing is live right now. Follow on Instagram for the next drop."
           />
         </div>
+        )}
       </div>
     </div>
   )
