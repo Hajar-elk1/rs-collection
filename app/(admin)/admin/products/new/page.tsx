@@ -11,8 +11,8 @@ export default async function NewProductPage() {
 
   return (
     <>
-      <AdminHeader email={session.email} title="New product" />
-      <div className="p-5 lg:p-8">
+      <AdminHeader email={session.email} title="New product" kicker="Products — New" />
+      <div className="p-5 lg:px-10 lg:py-8">
         <Link href="/admin/products" className="type-label link-rule">← All products</Link>
         <div className="mt-6">
           <ProductForm collections={collections} />

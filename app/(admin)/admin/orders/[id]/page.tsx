@@ -39,9 +39,9 @@ export default async function AdminOrderDetailPage({
 
   return (
     <>
-      <AdminHeader email={session.email} title={order.order_number} />
+      <AdminHeader email={session.email} title={order.order_number} kicker="Orders — Detail" />
 
-      <div className="p-5 lg:p-8">
+      <div className="p-5 lg:px-10 lg:py-8">
         <Link href="/admin/orders" className="type-label link-rule">← All orders</Link>
 
         <div className="grid lg:grid-cols-3 gap-6 mt-6">

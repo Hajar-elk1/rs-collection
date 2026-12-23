@@ -2,7 +2,7 @@ import { cn } from '@/lib/cn'
 
 export function Table({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className="overflow-x-auto border border-[color:var(--color-line)]">
+    <div className="overflow-x-auto border border-[color:var(--color-line)] bg-[color:var(--color-paper)] [&_thead]:bg-[color:var(--color-paper-alt)]/60">
       <table className={cn('w-full text-sm min-w-[640px]', className)}>{children}</table>
     </div>
   )
@@ -13,7 +13,7 @@ export function Th({ children, className }: { children?: React.ReactNode; classN
     <th
       scope="col"
       className={cn(
-        'type-label text-left text-[color:var(--color-ink-faint)] px-4 py-3 border-b border-[color:var(--color-line)] whitespace-nowrap',
+        'type-label text-left text-[color:var(--color-ink-muted)] px-4 py-3.5 border-b border-[color:var(--color-line)] whitespace-nowrap',
         className,
       )}
     >

@@ -4,6 +4,7 @@ import { ToastProvider } from '@/components/ui/toast'
 import { MotionProvider } from '@/components/motion/motion-provider'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { site } from '@/lib/site'
+import { getDashboardStats } from '@/lib/data/stats'
 
 /** Never cached, never prerendered, never indexed. */
 export const dynamic = 'force-dynamic'
@@ -22,13 +23,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
    * validates the JWT signature and reads is_admin from the database. Every
    * Server Action repeats the check independently.
    */
-  await requireAdmin()
+  const session = await requireAdmin()
+  const stats = await getDashboardStats()
 
   return (
     <MotionProvider>
       <ToastProvider>
         <div className="flex min-h-screen bg-[color:var(--color-paper)]">
-          <AdminSidebar brandName={site.name} />
+          <AdminSidebar brandName={site.name} email={session.email} pending={stats.pending_orders} />
           <div className="flex-1 min-w-0 pb-20 lg:pb-0">{children}</div>
         </div>
       </ToastProvider>

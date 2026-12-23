@@ -19,8 +19,8 @@ export default async function EditCollectionPage({
 
   return (
     <>
-      <AdminHeader email={session.email} title={collection.name} />
-      <div className="p-5 lg:p-8">
+      <AdminHeader email={session.email} title={collection.name} kicker="Collections — Edit" />
+      <div className="p-5 lg:px-10 lg:py-8">
         <div className="flex items-center justify-between gap-4">
           <Link href="/admin/collections" className="type-label link-rule">← All collections</Link>
           {collection.status === 'live' && (

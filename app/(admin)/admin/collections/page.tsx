@@ -15,7 +15,7 @@ export default async function AdminCollectionsPage() {
     <>
       <AdminHeader email={session.email} title="Collections" />
 
-      <div className="p-5 lg:p-8 space-y-6">
+      <div className="p-5 lg:px-10 lg:py-8 space-y-6">
         <div className="flex items-center justify-between gap-4">
           <p className="type-caption text-[color:var(--color-ink-faint)]">
             {collections.length} {collections.length === 1 ? 'drop' : 'drops'}

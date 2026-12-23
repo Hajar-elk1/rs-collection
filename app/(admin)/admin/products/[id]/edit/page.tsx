@@ -24,8 +24,8 @@ export default async function EditProductPage({
 
   return (
     <>
-      <AdminHeader email={session.email} title={product.name} />
-      <div className="p-5 lg:p-8">
+      <AdminHeader email={session.email} title={product.name} kicker="Products — Edit" />
+      <div className="p-5 lg:px-10 lg:py-8">
         <div className="flex items-center justify-between gap-4">
           <Link href="/admin/products" className="type-label link-rule">← All products</Link>
           {product.status === 'published' && (

@@ -1,12 +1,13 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { AdminHeader } from '@/components/admin/admin-header'
-import { DashboardCard } from '@/components/admin/dashboard-card'
+import { Greeting, Kpi, LowStock, Pipeline, QuickActions } from '@/components/admin/dashboard-parts'
+import { OrdersChart } from '@/components/admin/orders-chart'
 import { OrderStatusBadge, ProductStatusBadge } from '@/components/admin/order-status-badge'
 import { Table, Td, Th, Tr, TableEmpty } from '@/components/admin/data-table'
 import { Skeleton } from '@/components/ui/states'
 import { requireAdmin } from '@/lib/auth/require-admin'
-import { getDashboardStats, getRecentProducts } from '@/lib/data/stats'
+import { getDashboardStats, getLowStockList, getOrdersSeries, getRecentProducts } from '@/lib/data/stats'
 import { getRecentOrders } from '@/lib/data/orders'
 import { formatPriceShort, formatRelative } from '@/lib/format'
 
@@ -18,52 +19,46 @@ export default async function AdminDashboardPage() {
 
   return (
     <>
-      <AdminHeader email={session.email} title="Overview" />
+      <AdminHeader email={session.email} title="Overview" kicker="Back office — Today" />
 
-      <div className="p-5 lg:p-8 space-y-10">
+      <div className="p-5 lg:px-10 lg:py-8 space-y-8 lg:space-y-10">
+        <Greeting stats={stats} />
+
         {/* Counters paint immediately — one RPC round trip, not twelve. */}
-        <section>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <DashboardCard
-              label="Orders today"
-              value={stats.orders_today}
-              href="/admin/orders"
-            />
-            <DashboardCard
-              label="Pending"
-              value={stats.pending_orders}
-              hint="Waiting on you"
-              href="/admin/orders?status=pending"
-              emphasis={stats.pending_orders > 0}
-            />
-            <DashboardCard
-              label="Order value"
-              value={formatPriceShort(stats.total_order_value)}
-              hint="Excludes cancelled"
-            />
-            <DashboardCard
-              label="Low stock"
-              value={stats.low_stock_products}
-              hint="Pieces at or below threshold"
-              href="/admin/products"
-              emphasis={stats.low_stock_products > 0}
-            />
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
-            <DashboardCard label="Confirmed" value={stats.confirmed_orders} href="/admin/orders?status=confirmed" />
-            <DashboardCard label="Preparing" value={stats.preparing_orders} href="/admin/orders?status=preparing" />
-            <DashboardCard label="Shipped" value={stats.shipped_orders} href="/admin/orders?status=shipped" />
-            <DashboardCard label="Delivered" value={stats.delivered_orders} href="/admin/orders?status=delivered" />
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
-            <DashboardCard label="Products" value={stats.total_products} href="/admin/products" />
-            <DashboardCard label="Published" value={stats.published_products} href="/admin/products" />
-            <DashboardCard label="Collections" value={stats.total_collections} href="/admin/collections" />
-            <DashboardCard label="Cancelled" value={stats.cancelled_orders} href="/admin/orders?status=cancelled" />
-          </div>
+        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Kpi label="Orders today" value={stats.orders_today} href="/admin/orders" />
+          <Kpi
+            label="Pending"
+            value={stats.pending_orders}
+            hint={stats.pending_orders > 0 ? 'Waiting on you' : 'All confirmed'}
+            href="/admin/orders?status=pending"
+            alert={stats.pending_orders > 0}
+          />
+          <Kpi label="Order value" value={formatPriceShort(stats.total_order_value)} hint="All time, cancelled excluded" />
+          <Kpi
+            label="Pieces live"
+            value={`${stats.published_products}/${stats.total_products}`}
+            hint={`${stats.total_collections} ${stats.total_collections === 1 ? 'collection' : 'collections'}`}
+            href="/admin/products"
+          />
         </section>
+
+        <div className="grid gap-3 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <Suspense fallback={<Skeleton className="h-72" />}>
+              <OrdersPanel />
+            </Suspense>
+          </div>
+          <div className="lg:col-span-4">
+            <Suspense fallback={<Skeleton className="h-72" />}>
+              <LowStockPanel />
+            </Suspense>
+          </div>
+        </div>
+
+        <Pipeline stats={stats} />
+
+        <QuickActions />
 
         {/* Tables stream in below so the counters aren't held hostage. */}
         <Suspense fallback={<Skeleton className="h-64" />}>
@@ -76,6 +71,14 @@ export default async function AdminDashboardPage() {
       </div>
     </>
   )
+}
+
+async function OrdersPanel() {
+  return <OrdersChart series={await getOrdersSeries(14)} />
+}
+
+async function LowStockPanel() {
+  return <LowStock items={await getLowStockList(6)} />
 }
 
 async function RecentOrders() {

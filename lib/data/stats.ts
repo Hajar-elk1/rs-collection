@@ -39,3 +39,61 @@ export async function getLowStockVariants(limit = 8) {
     .limit(limit)
   return data ?? []
 }
+
+export interface DayPoint {
+  /** YYYY-MM-DD in Morocco time */
+  date: string
+  orders: number
+  value_cents: number
+}
+
+const TZ = 'Africa/Casablanca'
+const dayKey = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d)
+
+/**
+ * Orders per day over the last `days` days, cancelled excluded, with empty
+ * days filled in so the chart never skips a date.
+ */
+export async function getOrdersSeries(days = 14): Promise<DayPoint[]> {
+  const supabase = await createClient()
+  const since = new Date(Date.now() - days * 86_400_000)
+  const { data } = await supabase
+    .from('orders')
+    .select('created_at, total_cents, status')
+    .gte('created_at', since.toISOString())
+    .neq('status', 'cancelled')
+    .returns<{ created_at: string; total_cents: number; status: string }[]>()
+
+  const byDay = new Map<string, DayPoint>()
+  for (let i = days - 1; i >= 0; i--) {
+    const key = dayKey(new Date(Date.now() - i * 86_400_000))
+    byDay.set(key, { date: key, orders: 0, value_cents: 0 })
+  }
+  for (const row of data ?? []) {
+    const point = byDay.get(dayKey(new Date(row.created_at)))
+    if (!point) continue
+    point.orders += 1
+    point.value_cents += row.total_cents
+  }
+  return [...byDay.values()]
+}
+
+export interface LowStockItem {
+  id: string
+  size: string
+  color: string
+  stock: number
+  productId: string
+  productName: string
+}
+
+/** Variants running out, flattened for display. */
+export async function getLowStockList(limit = 6): Promise<LowStockItem[]> {
+  const rows = await getLowStockVariants(limit)
+  return rows.flatMap((row) => {
+    const raw = (row as { product: unknown }).product
+    const product = (Array.isArray(raw) ? raw[0] : raw) as { id: string; name: string } | null
+    if (!product) return []
+    return [{ id: row.id, size: row.size, color: row.color, stock: row.stock, productId: product.id, productName: product.name }]
+  })
+}

@@ -17,7 +17,7 @@ export default async function AdminProductsPage() {
     <>
       <AdminHeader email={session.email} title="Products" />
 
-      <div className="p-5 lg:p-8 space-y-6">
+      <div className="p-5 lg:px-10 lg:py-8 space-y-6">
         <div className="flex items-center justify-between gap-4">
           <p className="type-caption text-[color:var(--color-ink-faint)]">
             {products.length} {products.length === 1 ? 'piece' : 'pieces'}

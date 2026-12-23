@@ -10,8 +10,8 @@ export default async function NewCollectionPage() {
 
   return (
     <>
-      <AdminHeader email={session.email} title="New collection" />
-      <div className="p-5 lg:p-8">
+      <AdminHeader email={session.email} title="New collection" kicker="Collections — New" />
+      <div className="p-5 lg:px-10 lg:py-8">
         <Link href="/admin/collections" className="type-label link-rule">← All collections</Link>
         <div className="mt-6">
           <CollectionForm />

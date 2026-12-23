@@ -13,7 +13,7 @@ export default async function AdminSettingsPage() {
     return (
       <>
         <AdminHeader email={session.email} title="Settings" />
-        <div className="p-5 lg:p-8">
+        <div className="p-5 lg:px-10 lg:py-8">
           <div className="border border-[color:var(--color-line)] p-8 max-w-lg">
             <p className="type-label text-[color:var(--color-accent)]">Setup incomplete</p>
             <h2 className="type-heading mt-3">The settings row is missing</h2>
@@ -30,7 +30,7 @@ export default async function AdminSettingsPage() {
   return (
     <>
       <AdminHeader email={session.email} title="Settings" />
-      <div className="p-5 lg:p-8">
+      <div className="p-5 lg:px-10 lg:py-8">
         <SettingsForm settings={settings} envWhatsApp={site.whatsapp} />
       </div>
     </>
