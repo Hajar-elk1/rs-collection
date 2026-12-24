@@ -150,7 +150,7 @@ export function Lookbook({ index, looks }: { index: string; looks: Look[] }) {
               Drop 01<span className="text-[color:var(--color-accent)]">.</span>
             </p>
             <p className="mt-6 max-w-[34ch] text-[color:var(--color-ink-muted)]">
-              Six frames from one film. The pieces in them are made once, so see what is still here.
+              Eight looks from the house. The pieces in them are made once, so see what is still here.
             </p>
             <Link href="/collections" className="btn-solid type-label group mt-8 self-start">
               Explore the collection

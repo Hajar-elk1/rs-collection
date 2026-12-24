@@ -28,21 +28,23 @@ export const metadata: Metadata = {
 const FILM = '/media/hero/hero-clean.mp4'
 const LOOKS: Look[] = [
   { src: '/media/film/frame-01.jpg', caption: 'The room' },
-  { src: '/media/film/frame-03.jpg', caption: 'The walk' },
+  { src: '/media/looks/coat-ivory.webp', caption: 'The ivory' },
   { src: '/media/collections/drop-01.jpg', caption: 'The pair' },
-  { src: '/media/film/frame-04.jpg', caption: 'The turn' },
+  { src: '/media/looks/coat-herringbone.webp', caption: 'The herringbone' },
+  { src: '/media/looks/coat-wrap-grey.webp', caption: 'The wrap' },
   { src: '/media/editorial/editorial-01.jpg', caption: 'The seam' },
-  { src: '/media/film/frame-05.jpg', caption: 'The pockets' },
+  { src: '/media/looks/coat-navy.webp', caption: 'The navy' },
+  { src: '/media/looks/coat-black.webp', caption: 'The black' },
 ]
 const INTRO_FRAMES = [
   '/media/film/frame-01.jpg',
   '/media/film/frame-03.jpg',
   '/media/collections/drop-01.jpg',
-  '/media/film/frame-04.jpg',
-  '/media/film/frame-05.jpg',
+  '/media/looks/coat-ivory.webp',
+  '/media/looks/coat-navy.webp',
   '/media/editorial/editorial-01.jpg',
 ]
-const SIDE_IMAGES = ['/media/film/frame-02.jpg', '/media/film/frame-04.jpg', '/media/film/frame-01.jpg']
+const SIDE_IMAGES = ['/media/looks/coat-wrap-grey.webp', '/media/looks/coat-herringbone.webp', '/media/film/frame-01.jpg']
 
 const TICKER = ['Drop 01', 'Limited runs', 'Order on WhatsApp', 'No account needed', 'When it is gone, it is gone']
 
@@ -109,7 +111,7 @@ export default async function HomePage() {
       <Statement
         index={idx('The house')}
         text="We make a small number of pieces [0] once. Each drop is cut in a single production [1] photographed exactly as it arrives, and never made again. You order with one message [2] and we answer it ourselves."
-        images={['/media/film/frame-03.jpg', '/media/editorial/editorial-01.jpg', '/media/collections/drop-01.jpg']}
+        images={['/media/looks/coat-ivory.webp', '/media/editorial/editorial-01.jpg', '/media/collections/drop-01.jpg']}
         aside="No seasons, no restocks, no warehouse. Just the drop, while it lasts."
       />
 
@@ -119,7 +121,7 @@ export default async function HomePage() {
         lines={['Cut once.', 'Worn always.', 'Gone for good.']}
         note="Limited runs, released as drops. When a piece is gone, it is gone."
         noteLabel="The house rule"
-        imageSrc="/media/film/frame-04.jpg"
+        imageSrc="/media/looks/coat-navy.webp"
       />
 
       <div className="section-y">
