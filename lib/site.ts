@@ -4,6 +4,8 @@
  */
 export const site = {
   name: process.env.NEXT_PUBLIC_BRAND_NAME || 'MAISON',
+  /** Short house mark ("RS"): its own env var, else the brand name's first word. */
+  mark: process.env.NEXT_PUBLIC_BRAND_MARK || (process.env.NEXT_PUBLIC_BRAND_NAME || 'MAISON').split(/\s+/)[0]!,
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '',
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || '',

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120">
-  <text x="120" y="66" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="66" letter-spacing="-2" fill="#15120D">AS</text>
+  <text x="120" y="66" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="66" letter-spacing="-2" fill="#15120D">RS</text>
   <line x1="66" y1="83" x2="103" y2="83" stroke="#15120D" stroke-width="1"/>
   <rect x="117" y="79.5" width="7" height="7" transform="rotate(45 120.5 83)" fill="#15120D"/>
   <line x1="137" y1="83" x2="174" y2="83" stroke="#15120D" stroke-width="1"/>

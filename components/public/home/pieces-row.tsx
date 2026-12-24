@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { formatPrice } from '@/lib/format'
+import { site } from '@/lib/site'
 import { imageUrlOrPlaceholder } from '@/lib/storage/image-path'
 import { deriveAvailability } from '@/lib/product-availability'
 import { Reveal } from '@/components/motion/reveal'
@@ -61,7 +62,7 @@ export function PiecesRow({ index, products }: { index: string; products: Produc
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-[color:var(--color-ink)]/15 pt-3">
                 <p className="type-label truncate">
-                  AS-{String(i + 1).padStart(2, '0')}
+                  {site.mark}-{String(i + 1).padStart(2, '0')}
                   {p.collection && <span className="ml-2 text-[color:var(--color-ink-faint)]">{p.collection.name}</span>}
                 </p>
                 <p className="type-caption shrink-0 tabular-nums">{formatPrice(p.price_cents, p.currency)}</p>

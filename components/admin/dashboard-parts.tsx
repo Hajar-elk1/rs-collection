@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react'
 import type { DashboardStats } from '@/types'
 import type { LowStockItem } from '@/lib/data/stats'
+import { site } from '@/lib/site'
 
 const TZ = 'Africa/Casablanca'
 
@@ -70,7 +71,7 @@ export function Greeting({ stats, now = new Date() }: { stats: DashboardStats; n
         aria-hidden
         className="pointer-events-none absolute -bottom-[0.18em] right-[-0.04em] type-mega text-[22vw] leading-none text-[color:var(--color-paper)]/[0.045] lg:text-[13vw]"
       >
-        AS
+        {site.mark}
       </span>
     </section>
   )
